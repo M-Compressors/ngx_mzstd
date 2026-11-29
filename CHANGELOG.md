@@ -1,5 +1,11 @@
 # ngx_mzstd
 
+## 0.3.0 — 2026-11-29
+
+### Minor changes
+
+- [eae8494](https://github.com/M-Compressors/ngx_mzstd/commit/eae849492632c39c5f6171dec2333bac63b1e765) Support building against Angie. ngx-rust now comes from git, pinned to a commit on its main branch, until a release includes Angie support (nginx/ngx-rust#349). CI now also runs the unit and integration tests against Angie 1.12.6, and against NGINX 1.30.8 and 1.31.10 and freenginx 1.31.6. — Thanks @Mnwa!
+
 ## 0.2.8 — 2026-11-24
 
 ### Patch changes
