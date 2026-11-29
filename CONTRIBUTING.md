@@ -30,8 +30,8 @@ does, with threads so that `zstd_thread_pool` is compiled in:
 
 ```sh
 git clone https://github.com/M-Compressors/ngx_mzstd.git
-curl -sSfL https://nginx.org/download/nginx-1.30.5.tar.gz | tar xz
-cd nginx-1.30.5
+curl -sSfL https://nginx.org/download/nginx-1.30.8.tar.gz | tar xz
+cd nginx-1.30.8
 ./configure --with-compat --with-debug --with-http_ssl_module --with-threads
 make -j
 export NGINX_BUILD_DIR=$PWD/objs
@@ -67,9 +67,10 @@ rustup +nightly component add miri rust-src
 cargo +nightly miri test
 ```
 
-CI also runs the integration tests against NGINX 1.28, 1.30 and 1.31 and
-freenginx 1.31, and under AddressSanitizer and LeakSanitizer; see "Contributing and releases" in the
-README for what each job covers.
+CI also runs the integration tests against NGINX 1.28, 1.30 and 1.31,
+freenginx 1.31 and Angie 1.12, and under AddressSanitizer and LeakSanitizer;
+see "Contributing and releases" in the README for what each job covers. For
+Angie, point `TEST_NGINX_BINARY` at `objs/angie`.
 
 ## Tests
 

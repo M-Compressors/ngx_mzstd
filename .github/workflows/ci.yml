@@ -55,10 +55,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nginx: ["1.28.3", "1.30.5", "1.31.6"]
+        nginx: ["1.28.3", "1.30.8", "1.31.10"]
         include:
           - server: freenginx
-            nginx: "1.31.5"
+            nginx: "1.31.6"
+          - server: angie
+            nginx: "1.12.6"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -69,7 +71,7 @@ jobs:
           build: true
       - uses: Swatinem/rust-cache@v2
         with:
-          key: nginx-${{ matrix.nginx }}
+          key: ${{ matrix.server || 'nginx' }}-${{ matrix.nginx }}
 
       # The `ci` profile keeps rustc's memory within what a hosted runner has.
       - name: Unit tests

@@ -14,14 +14,15 @@ keywords = ["mzstd", "zstd", "zstandard", "nginx", "nginx-compression"]
 crate-type = ["cdylib"]
 
 [dependencies]
-mzstd = { version = "0.2.16", default-features = false, features = ["std", "compression"] }
-ngx = { version = "0.5.1", default-features = false, features = ["std"] }
+mzstd = { version = "0.2.17", default-features = false, features = ["std", "compression"] }
+# ngx-rust from git until a release has Angie support (nginx/ngx-rust#349).
+ngx = { git = "https://github.com/nginx/ngx-rust", rev = "ebbcd514ee7a336fa4b622232170d8a16763a9ca", default-features = false, features = ["std"] }
 # Required by build.rs to receive DEP_NGINX_* metadata.
-nginx-sys = "0.5.0"
+nginx-sys = { git = "https://github.com/nginx/ngx-rust", rev = "ebbcd514ee7a336fa4b622232170d8a16763a9ca" }
 
 [dev-dependencies]
 # Tests decode what the filter produces.
-mzstd = { version = "0.2.16", default-features = false, features = ["std", "compression", "decompression"] }
+mzstd = { version = "0.2.17", default-features = false, features = ["std", "compression", "decompression"] }
 
 [build-dependencies]
 cc = "1.2"

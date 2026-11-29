@@ -48,6 +48,6 @@ body:
     id: nginx
     attributes:
       label: NGINX version
-      placeholder: "1.30.5"
+      placeholder: "1.30.8"
     validations:
       required: true

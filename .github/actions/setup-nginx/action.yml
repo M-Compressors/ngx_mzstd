@@ -1,16 +1,16 @@
 name: Set up NGINX
 description: >
-  Downloads and configures an NGINX source tree for nginx-sys bindings and,
-  optionally, builds the binary for integration tests. Exports
-  NGINX_BUILD_DIR and NGINX_BINARY.
+  Downloads and configures an NGINX, freenginx or Angie source tree for
+  nginx-sys bindings and, optionally, builds the binary for integration tests.
+  Exports NGINX_BUILD_DIR and NGINX_BINARY.
 
 inputs:
   server:
-    description: Which server to download, `nginx` or `freenginx`.
+    description: Which server to download, `nginx`, `freenginx` or `angie`.
     default: nginx
   version:
     description: Version of the server to build against.
-    default: "1.30.5"
+    default: "1.30.8"
   build:
     description: Also run `make`, producing an nginx binary.
     default: "false"
@@ -57,8 +57,11 @@ runs:
       run: |
         set -euo pipefail
         mkdir "$DIR"
-        curl -sSfL "https://$SERVER.org/download/$SERVER-$VERSION.tar.gz" \
-          | tar xz --strip-components=1 -C "$DIR"
+        case $SERVER in
+        angie) url=https://download.angie.software/files/angie-$VERSION.tar.gz ;;
+        *) url=https://$SERVER.org/download/$SERVER-$VERSION.tar.gz ;;
+        esac
+        curl -sSfL "$url" | tar xz --strip-components=1 -C "$DIR"
         cd "$DIR"
         if [ "$THREADS" = true ]; then
           CONFIGURE_ARGS="--with-threads $CONFIGURE_ARGS"
@@ -71,8 +74,13 @@ runs:
     - name: Export paths
       shell: bash
       env:
+        SERVER: ${{ inputs.server }}
         DIR: ${{ runner.temp }}/${{ inputs.server }}-${{ inputs.version }}-${{ inputs.variant }}
       run: |
-        dir="$DIR"
-        echo "NGINX_BUILD_DIR=$dir/objs" >> "$GITHUB_ENV"
-        echo "NGINX_BINARY=$dir/objs/nginx" >> "$GITHUB_ENV"
+        # Angie names its binary after itself.
+        binary=nginx
+        if [ "$SERVER" = angie ]; then
+          binary=angie
+        fi
+        echo "NGINX_BUILD_DIR=$DIR/objs" >> "$GITHUB_ENV"
+        echo "NGINX_BINARY=$DIR/objs/$binary" >> "$GITHUB_ENV"

@@ -65,8 +65,7 @@ static mut STATIC_ENUM: [ngx_conf_enum_t; 4] = [
 static mut COMMANDS: [ngx_command_t; 2] = [
     ngx_command_t {
         name: ngx_string!("zstd_static"),
-        type_: (NGX_HTTP_MAIN_CONF | NGX_HTTP_SRV_CONF | NGX_HTTP_LOC_CONF | NGX_CONF_TAKE1)
-            as ngx_uint_t,
+        type_: NGX_HTTP_MAIN_CONF | NGX_HTTP_SRV_CONF | NGX_HTTP_LOC_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_enum_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(StaticConf, enable),
@@ -179,7 +178,7 @@ unsafe fn send_file(
     if unsafe { ngx_open_cached_file((*clcf).open_file_cache, &mut path, &mut of, req.pool) }
         != NGX_OK as ngx_int_t
     {
-        let level = match of.err as u32 {
+        let level = match of.err {
             0 => return Err(SERVER_ERROR),
             NGX_ENOENT | NGX_ENOTDIR | NGX_ENAMETOOLONG => return Err(DECLINED),
             NGX_EMLINK | NGX_ELOOP | NGX_EACCES => NGX_LOG_ERR,
