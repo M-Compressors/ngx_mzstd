@@ -14,13 +14,14 @@ Security issues are reported privately; see [SECURITY.md](SECURITY.md).
   the same modules, directives, defaults and variable. A change that breaks an
   existing configuration, or that departs from tokers/zstd-nginx-module's behaviour,
   needs a reason and an entry in
-  [Differences from tokers/zstd-nginx-module](README.md#differences-from-tokerszstd-nginx-module).
+  [Migrating from tokers/zstd-nginx-module](https://m-compressors.github.io/ngx_mzstd/migrating.html#what-behaves-differently)
+  (`docs/migrating.md`).
 - Compression itself lives in [mzstd](https://github.com/M-Compressors/mzstd).
   Changes to the bytes the encoder writes belong there; this repository drives
   the encoder from NGINX's filter chain.
 - Access C bit-fields only through `src/bitfields.c`. The accessors bindgen
-  generates do not match the C compiler's layout; see "Implementation notes"
-  in the README.
+  generates do not match the C compiler's layout; see
+  [How it works](https://m-compressors.github.io/ngx_mzstd/implementation.html#c-bit-fields).
 
 ## Setting up
 
@@ -69,7 +70,7 @@ cargo +nightly miri test
 
 CI also runs the integration tests against NGINX 1.28, 1.30 and 1.31,
 freenginx 1.31 and Angie 1.12, and under AddressSanitizer and LeakSanitizer;
-see "Contributing and releases" in the README for what each job covers. For
+see [Testing](https://m-compressors.github.io/ngx_mzstd/testing.html#what-ci-runs) for what each job covers. For
 Angie, point `TEST_NGINX_BINARY` at `objs/angie`.
 
 ## Tests
@@ -83,9 +84,12 @@ Angie, point `TEST_NGINX_BINARY` at `objs/angie`.
 
 ## Documentation and changelog
 
-- Document new or changed directives and variables in the README, in the same
-  form as the existing ones (syntax, default, context, behaviour), and update
-  the sample configuration if it is affected.
+- Document new or changed directives and variables in the book under `docs/`:
+  `docs/directives.md` (syntax, default, context, behaviour, and the summary
+  table), `docs/variables.md`, and `docs/migrating.md` for extensions and
+  differences. Update the sample configuration in `docs/configuration.md` if
+  it is affected. Build and check the book with `mdbook build &&
+  python3 scripts/check-book-links.py`.
 - Every user-facing change needs a [Sampo](https://github.com/bruits/sampo)
   changeset in `.sampo/changesets/`; do not edit `CHANGELOG.md` or the version
   in `Cargo.toml` by hand:

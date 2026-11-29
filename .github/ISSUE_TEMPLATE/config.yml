@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/M-Compressors/ngx_mzstd/security/advisories/new
     about: Report vulnerabilities privately, not as public issues.
   - name: Configuration directives
-    url: https://github.com/M-Compressors/ngx_mzstd#configuration-directives
-    about: Every directive, its default and context are documented in the README.
+    url: https://m-compressors.github.io/ngx_mzstd/directives.html
+    about: Every directive, its default and context are documented on the documentation website.
   - name: Encoder issues
     url: https://github.com/M-Compressors/mzstd/issues
     about: Problems with the Zstandard encoder itself belong in mzstd.

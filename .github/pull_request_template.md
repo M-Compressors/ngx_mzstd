@@ -21,5 +21,5 @@
 - [ ] Integration tests in `t/` (`prove -I nginx-tests/lib t/`)
 - [ ] `cargo +nightly miri test`, if the body filter changed
 - [ ] Bug fixes include a test that fails without the fix
-- [ ] README updated for new or changed directives, variables, and differences from tokers/zstd-nginx-module
+- [ ] Book (`docs/`) updated for new or changed directives, variables, and differences from tokers/zstd-nginx-module
 - [ ] Sampo changeset added (`sampo add`) for user-facing changes
