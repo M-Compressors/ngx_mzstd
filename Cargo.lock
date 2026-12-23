@@ -289,9 +289,9 @@ dependencies = [
 
 [[package]]
 name = "mzstd"
-version = "0.2.17"
+version = "0.2.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eaf9510d327abddb48fd8fc048a039efa60e77103007f4d44c88b740ee031398"
+checksum = "892ef478f48e0e34e597b5fe9af30ddefae7561a9a9802723399d33a2a1f30a9"
 dependencies = [
  "borrowed-buf",
  "branches",
