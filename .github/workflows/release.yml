@@ -31,7 +31,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
       - name: Prepare release PR or publish
         id: sampo
-        uses: bruits/sampo/crates/sampo-github-action@b8545014004325e319e47b50e857a76ea47fbaca # cargo-sampo-github-action-v0.20.0
+        uses: bruits/sampo/crates/sampo-github-action@31967c39c4376576a6dd7ec11382227af254d02a # cargo-sampo-github-action-v0.20.0
         with:
           command: auto
           create-github-release: true
